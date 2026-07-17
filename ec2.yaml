@@ -1,0 +1,31 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: EC2 Instance
+
+Parameters:
+  ImageId:
+    Type: String
+    Description: AMI ID of the EC2 instance
+    Default: ami-01a00762f46d584a1
+
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      KeyName: ubuntu_pair
+      ImageId: !Ref ImageId
+      InstanceType: t3.micro
+      Monitoring: false
+      SecurityGroupIds:
+        - sg-0b89cbf7a0cb5eb3a
+      Tags:
+        - Key: course
+          Value: cloudformation-ec2
+
+Outputs:
+  InstanceId:
+    Description: EC2 Instance ID
+    Value: !Ref MyEC2Instance
+
+  PublicIP:
+    Description: EC2 Public IP
+    Value: !GetAtt MyEC2Instance.PublicIp
